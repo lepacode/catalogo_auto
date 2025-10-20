@@ -1,0 +1,651 @@
+        :root {
+            font-family: "Poppins", sans-serif;
+
+            /* COLORES DEL HEADER */
+            --header-bg: #2c3e50;
+            --header-texto: white;
+
+            /* COLORES DEL DASHBOARD */
+            --dashboard-bg: #f5f5f5;
+            --boton-agregar-bg: #43A047;
+            --boton-agregar-hover: #388E3C;
+
+            /* COLORES DEL MODAL */
+            --modal-overlay-bg: rgba(0, 0, 0, 0.5);
+            --lightbox-bg: #FFFFFF;
+            --lightbox-sombra: rgba(0, 0, 0, 0.25);
+
+            /* COLORES ÁREA DE IMAGEN */
+            --imagen-area-bg: #BFE6FF;
+            --imagen-borde: #1E66B3;
+            --imagen-titulo-texto: #333;
+            --boton-camara-bg: white;
+            --boton-camara-borde: #a7c8e8;
+            --boton-camara-hover: #f0f8ff;
+            --opcion-azul-bg: #1E66B3;
+            --opcion-azul-hover: #155a9a;
+            --opcion-verde-bg: #2FB04F;
+            --opcion-verde-hover: #259a40;
+
+            /* COLORES DEL FORMULARIO */
+            --campo-bg: white;
+            --campo-borde: #a7c8e8;
+            --campo-texto: #333;
+            --campo-placeholder: #999;
+            --contador-texto: #666;
+
+            /* COLORES BOTONES OFERTA */
+            --oferta-normal-bg: #6b9ccc;
+            --oferta-normal-hover: #2c6bb8;
+            --sin-oferta-normal-bg: #90CAF9;
+            --sin-oferta-normal-hover: #64B5F6;
+            --oferta-activo-bg: #FF6B35;
+            --oferta-activo-borde: #FF4500;
+            --oferta-activo-sombra: rgba(255, 107, 53, 0.4);
+
+            /* COLORES BOTONES DE ACCIÓN */
+            --boton-cancelar-bg: #E53935;
+            --boton-cancelar-hover: #c62828;
+            --boton-crear-bg: #43A047;
+            --boton-crear-hover: #388E3C;
+
+            /* COLORES SELECTOR DE CATEGORÍA */
+            --categoria-hover: #f0f8ff;
+            --categoria-crear-texto: #43A047;
+            --categoria-crear-borde: #a7c8e8;
+            --nueva-categoria-borde: #43A047;
+
+            /* COLORES NOTIFICACIÓN */
+            --notificacion-bg: #43A047;
+            --notificacion-texto: white;
+            --notificacion-icono-bg: white;
+            --notificacion-icono-texto: #43A047;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--dashboard-bg);
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: var(--header-bg);
+            color: var(--header-texto);
+            padding: 1.5rem 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        .contenedor-dashboard {
+            padding: 1rem;
+        }
+
+        .boton-agregar {
+            background-color: var(--boton-agregar-bg);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 0.3rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .boton-agregar:hover {
+            background-color: var(--boton-agregar-hover);
+            transform: scale(1.03);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-overlay-bg);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+        }
+
+        .modal-overlay.activo {
+            display: flex;
+        }
+
+        .lightbox-producto {
+            width: clamp(100px, 90%, 600px);
+            margin: 0 auto;
+            background-color: var(--lightbox-bg);
+            border-radius: 0.5rem;
+            box-shadow: 0 0.8rem 2rem var(--lightbox-sombra);
+            padding: 1.5rem;
+            font-size: 1rem;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .lightbox-producto__imagen {
+            background-color: var(--imagen-area-bg);
+            border: 2px dashed var(--imagen-borde);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .lightbox-producto__imagen-titulo {
+            color: var(--imagen-titulo-texto);
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .lightbox-producto__boton-camara,
+        .lightbox-producto__boton-galeria {
+            background-color: var(--boton-camara-bg);
+            border: 1px solid var(--boton-camara-borde);
+            padding: 0.7rem 1rem;
+            border-radius: 0.4rem;
+            color: var(--campo-texto);
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .lightbox-producto__boton-camara.oculto,
+        .lightbox-producto__boton-galeria.oculto {
+            display: none;
+        }
+
+        .lightbox-producto__imagen-preview {
+            display: none;
+            width: clamp(100px, 90%, 400px);
+            height: 300px;
+            margin: 0 auto 1rem;
+            border: 2px solid var(--campo-borde);
+            border-radius: 0.4rem;
+            overflow: hidden;
+        }
+
+        .lightbox-producto__imagen-preview.activo {
+            display: block;
+        }
+
+        .lightbox-producto__imagen-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #f9f9f9;
+        }
+
+        .lightbox-producto__boton-camara {
+            margin-bottom: 0.5rem;
+        }
+
+        .lightbox-producto__boton-galeria {
+            margin-bottom: 1rem;
+        }
+
+        .lightbox-producto__boton-camara:hover,
+        .lightbox-producto__boton-galeria:hover {
+            background-color: var(--boton-camara-hover);
+            transform: scale(1.02);
+        }
+
+        .lightbox-producto__boton-camara svg,
+        .lightbox-producto__boton-galeria svg {
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .lightbox-producto__opciones-imagen {
+            display: none;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .lightbox-producto__opciones-imagen.activo {
+            display: flex;
+        }
+
+        .lightbox-producto__opcion-azul,
+        .lightbox-producto__opcion-verde {
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.3rem;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .lightbox-producto__opcion-azul {
+            background-color: var(--opcion-azul-bg);
+        }
+
+        .lightbox-producto__opcion-azul:hover {
+            background-color: var(--opcion-azul-hover);
+            transform: scale(1.03);
+        }
+
+        .lightbox-producto__opcion-verde {
+            background-color: var(--opcion-verde-bg);
+        }
+
+        .lightbox-producto__opcion-verde:hover {
+            background-color: var(--opcion-verde-hover);
+            transform: scale(1.03);
+        }
+
+        .lightbox-producto__formulario {
+            margin-top: 1rem;
+        }
+
+        .lightbox-producto__campo-nombre,
+        .lightbox-producto__campo-categoria,
+        .lightbox-producto__campo-precio,
+        .lightbox-producto__campo-stock {
+            width: 100%;
+            background-color: var(--campo-bg);
+            border: 1px solid var(--campo-borde);
+            height: 2.2rem;
+            padding: 0.4rem 0.8rem;
+            color: var(--campo-texto);
+            border-radius: 0.3rem;
+            margin-bottom: 0.6rem;
+            font-family: "Poppins", sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .lightbox-producto__campo-nombre::placeholder,
+        .lightbox-producto__campo-descripcion::placeholder,
+        .lightbox-producto__campo-precio::placeholder,
+        .lightbox-producto__campo-stock::placeholder {
+            color: var(--campo-placeholder);
+        }
+
+        .lightbox-producto__campo-categoria {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.8rem center;
+            cursor: pointer;
+        }
+
+        .lightbox-producto__campo-descripcion-container {
+            position: relative;
+            margin-bottom: 0.4rem;
+        }
+
+        .lightbox-producto__campo-descripcion {
+            width: 100%;
+            background-color: var(--campo-bg);
+            border: 1px solid var(--campo-borde);
+            height: 4rem;
+            padding: 0.6rem;
+            border-radius: 0.3rem;
+            font-family: "Poppins", sans-serif;
+            font-size: 0.95rem;
+            resize: none;
+            color: var(--campo-texto);
+        }
+
+        .lightbox-producto__contador {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--contador-texto);
+        }
+
+        .lightbox-producto__campo-precio,
+        .lightbox-producto__campo-stock {
+            width: 60%;
+            margin: 0.4rem auto;
+            display: block;
+            text-align: center;
+            height: 2rem;
+        }
+
+        .lightbox-producto__campo-stock {
+            margin-bottom: 1rem;
+        }
+
+        .lightbox-producto__opciones {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .lightbox-producto__opciones button {
+            height: 2rem;
+            border-radius: 0.3rem;
+            width: 45%;
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, border 0.3s ease;
+        }
+
+        .lightbox-producto__opciones button:first-child {
+            background-color: var(--oferta-normal-bg);
+        }
+
+        .lightbox-producto__opciones button:first-child:hover {
+            background-color: var(--oferta-normal-hover);
+        }
+
+        .lightbox-producto__opciones button:last-child {
+            background-color: var(--sin-oferta-normal-bg);
+        }
+
+        .lightbox-producto__opciones button:last-child:hover {
+            background-color: var(--sin-oferta-normal-hover);
+        }
+
+        .lightbox-producto__opciones button.activo {
+            background-color: var(--oferta-activo-bg);
+            border: 1px solid var(--oferta-activo-borde);
+            box-shadow: 0 0 1rem var(--oferta-activo-sombra);
+            transform: scale(1.05);
+            font-weight: 600;
+        }
+
+        .lightbox-producto__acciones {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .lightbox-producto__boton-cancelar,
+        .lightbox-producto__boton-crear {
+            height: 2.8rem;
+            border-radius: 0.4rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 50%;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .lightbox-producto__boton-cancelar {
+            background-color: var(--boton-cancelar-bg);
+        }
+
+        .lightbox-producto__boton-cancelar:hover {
+            background-color: var(--boton-cancelar-hover);
+            transform: scale(1.03);
+        }
+
+        .lightbox-producto__boton-crear {
+            background-color: var(--boton-crear-bg);
+        }
+
+        .lightbox-producto__boton-crear:hover {
+            background-color: var(--boton-crear-hover);
+            transform: scale(1.03);
+        }
+
+        .categoria-selector {
+            position: relative;
+        }
+
+        .categoria-opciones {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: white;
+            border: 1px solid #a7c8e8;
+            border-top: none;
+            border-radius: 0 0 0.3rem 0.3rem;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 10;
+        }
+
+        .categoria-opciones.activo {
+            display: block;
+        }
+
+        .categoria-opcion {
+            padding: 0.6rem 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .categoria-opcion:hover {
+            background-color: var(--categoria-hover);
+        }
+
+        .categoria-crear {
+            border-top: 2px solid var(--categoria-crear-borde);
+            color: var(--categoria-crear-texto);
+            font-weight: 500;
+        }
+
+        .input-nueva-categoria {
+            display: none;
+            width: 100%;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--nueva-categoria-borde);
+            border-radius: 0.3rem;
+            margin-top: 0.5rem;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .input-nueva-categoria.activo {
+            display: block;
+        }
+
+        /* LIGHTBOX NUEVA CATEGORÍA */
+        .modal-categoria {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--modal-overlay-bg);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-categoria.activo {
+            display: flex;
+        }
+
+        .lightbox-categoria {
+            background-color: var(--lightbox-bg);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            width: clamp(100px, 90%, 400px);
+            box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.3);
+        }
+
+        .lightbox-categoria__titulo {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--campo-texto);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .lightbox-categoria__campo {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid var(--campo-borde);
+            border-radius: 0.3rem;
+            font-family: "Poppins", sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            color: var(--campo-texto);
+        }
+
+        .lightbox-categoria__campo::placeholder {
+            color: var(--campo-placeholder);
+        }
+
+        .lightbox-categoria__acciones {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .lightbox-categoria__boton-cancelar,
+        .lightbox-categoria__boton-aceptar {
+            flex: 1;
+            height: 2.5rem;
+            border: none;
+            border-radius: 0.4rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .lightbox-categoria__boton-cancelar {
+            background-color: var(--boton-cancelar-bg);
+            color: white;
+        }
+
+        .lightbox-categoria__boton-cancelar:hover {
+            background-color: var(--boton-cancelar-hover);
+            transform: scale(1.03);
+        }
+
+        .lightbox-categoria__boton-aceptar {
+            background-color: var(--boton-crear-bg);
+            color: white;
+        }
+
+        .lightbox-categoria__boton-aceptar:hover {
+            background-color: var(--boton-crear-hover);
+            transform: scale(1.03);
+        }
+
+        /* NOTIFICACIÓN DE ÉXITO */
+        .notificacion-exito {
+            position: fixed;
+            top: 2rem;
+            right: -400px;
+            background-color: var(--notificacion-bg);
+            color: var(--notificacion-texto);
+            padding: 1rem 1.5rem;
+            border-radius: 0.4rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            transition: right 0.4s ease;
+        }
+
+        .notificacion-exito.mostrar {
+            right: 2rem;
+        }
+
+        .notificacion-exito__icono {
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: var(--notificacion-icono-bg);
+            color: var(--notificacion-icono-texto);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .lightbox-categoria__boton-cancelar {
+            background-color: #E53935;
+            color: white;
+        }
+
+        .lightbox-categoria__boton-cancelar:hover {
+            background-color: #c62828;
+            transform: scale(1.03);
+        }
+
+        .lightbox-categoria__boton-aceptar {
+            background-color: #43A047;
+            color: white;
+        }
+
+        .lightbox-categoria__boton-aceptar:hover {
+            background-color: #388E3C;
+            transform: scale(1.03);
+        }
+
+        /* NOTIFICACIÓN DE ÉXITO */
+        .notificacion-exito {
+            position: fixed;
+            top: 2rem;
+            right: -400px;
+            background-color: #43A047;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.4rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            transition: right 0.4s ease;
+        }
+
+        .notificacion-exito.mostrar {
+            right: 2rem;
+        }
+
+        .notificacion-exito__icono {
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: white;
+            color: #43A047;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Administración</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+    <header class="header">
+        <h1>Dashboard de Administración</h1>
+    </header>
+
+    <main class="contenedor-dashboard">
+        <button class="boton-agregar" id="btnAbrirModal">Agregar Producto</button>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="lightbox-producto">
+            <div class="lightbox-producto__imagen">
+                <div class="lightbox-producto__imagen-titulo">Imagen de tu producto / artículo</div>
+
+                <div class="lightbox-producto__imagen-preview" id="imagenPreview">
+                    <img id="imagenMostrar" src="" alt="Vista previa">
+                </div>
+
+                <div class="lightbox-producto__boton-camara" id="botonCamara">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z">
+                        </path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <span>TOCA PARA ABRIR CAMARA</span>
+                    <input type="file" accept="image/*" capture="camera" style="display: none;" id="inputCamara">
+                </div>
+
+                <div class="lightbox-producto__boton-galeria" id="botonGaleria">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span>ELEGIR DE LA GALERIA</span>
+                    <input type="file" accept="image/*" style="display: none;" id="inputGaleria">
+                </div>
+
+                <div class="lightbox-producto__opciones-imagen" id="opcionesImagen">
+                    <button class="lightbox-producto__opcion-azul" id="btnElegirOtra">
+                        <span>✕</span>
+                        <span>Elegir otra</span>
+                    </button>
+                    <button class="lightbox-producto__opcion-verde" id="btnMeGusta">
+                        <span>✓</span>
+                        <span>Me gusta esta</span>
+                    </button>
+                </div>
+            </div>
+
+            <form class="lightbox-producto__formulario">
+                <input type="text" class="lightbox-producto__campo-nombre" placeholder="Nombre del producto / artículo">
+
+                <div class="categoria-selector">
+                    <input type="text" class="lightbox-producto__campo-categoria" placeholder="Categoría" readonly
+                        id="inputCategoria">
+                    <div class="categoria-opciones" id="categoriaOpciones">
+                        <div class="categoria-opcion" data-categoria="Electrónica">Electrónica</div>
+                        <div class="categoria-opcion" data-categoria="Ropa">Ropa</div>
+                        <div class="categoria-opcion" data-categoria="Alimentos">Alimentos</div>
+                        <div class="categoria-opcion" data-categoria="Hogar">Hogar</div>
+                        <div class="categoria-opcion" data-categoria="Deportes">Deportes</div>
+                        <div class="categoria-opcion categoria-crear" id="btnCrearCategoria">
+                            + Crear nueva categoría
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lightbox-producto__campo-descripcion-container">
+                    <textarea class="lightbox-producto__campo-descripcion"
+                        placeholder="Descripcion (maximo 45 caracteres)" maxlength="45"
+                        id="descripcionTextarea"></textarea>
+                    <div class="lightbox-producto__contador" id="contadorCaracteres">0/45</div>
+                </div>
+
+                <input type="text" class="lightbox-producto__campo-precio" placeholder="Precio $" id="inputPrecio">
+
+                <input type="text" class="lightbox-producto__campo-stock" placeholder="Stock">
+
+                <div class="lightbox-producto__opciones">
+                    <button type="button" class="btn-oferta activo">Oferta</button>
+                    <button type="button" class="btn-sin-oferta">Sin oferta</button>
+                </div>
+
+                <div class="lightbox-producto__acciones">
+                    <button type="button" class="lightbox-producto__boton-cancelar" id="btnCancelar">Cancelar</button>
+                    <button type="button" class="lightbox-producto__boton-crear">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL NUEVA CATEGORÍA -->
+    <div class="modal-categoria" id="modalCategoria">
+        <div class="lightbox-categoria">
+            <h2 class="lightbox-categoria__titulo">Crear Nueva Categoría</h2>
+            <input type="text" class="lightbox-categoria__campo" id="inputNuevaCategoria"
+                placeholder="Nombre de la categoría">
+            <div class="lightbox-categoria__acciones">
+                <button class="lightbox-categoria__boton-cancelar" id="btnCancelarCategoria">Cancelar</button>
+                <button class="lightbox-categoria__boton-aceptar" id="btnAceptarCategoria">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN DE ÉXITO -->
+    <div class="notificacion-exito" id="notificacionExito">
+        <div class="notificacion-exito__icono">✓</div>
+        <span>Categoría creada exitosamente</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
